@@ -1,6 +1,5 @@
 #include <QRandomGenerator>
 #include "game.h"
-#include "chasing_strategy.cpp"
 #define W (GameEntity::Width)
 
 Ghost::Ghost(int clr) : GameEntity(GameEntity::Ghost, QPixmap())
@@ -202,7 +201,7 @@ void Ghost::setDirectionRandomly()
     if (overlapable(_y - 1, _x)) {
         dirVector.push_back(Up);
     }
-    dir = dirVector.at(QRandomGenerator::global()->generate() % dirVector.size());
+    dir = dirVector.isEmpty() ? Stop : dirVector.at(QRandomGenerator::global()->bounded(int(dirVector.size())));
 }
 
 
@@ -249,6 +248,10 @@ void Ghost::chasePacman()
         dirVector.push_back(Up);
     }
 
+    if (dirVector.size() < 2) {
+        dir = dirVector.isEmpty() ? Stop : dirVector.first();
+        return;
+    }
     Direction backwardDir;
     switch (dir) {
     case Up:
@@ -382,6 +385,10 @@ void Ghost::dodgePacman()
         dirVector.push_back(Up);
     }
 
+    if (dirVector.size() < 2) {
+        dir = dirVector.isEmpty() ? Stop : dirVector.first();
+        return;
+    }
     Direction backwardDir;
     switch (dir) {
     case Up:
@@ -512,6 +519,10 @@ void Ghost::goToCage()
         dirVector.push_back(Up);
     }
 
+    if (dirVector.size() < 2) {
+        dir = dirVector.isEmpty() ? Stop : dirVector.first();
+        return;
+    }
     Direction backwardDir;
     switch (dir) {
     case Up:

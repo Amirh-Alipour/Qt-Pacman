@@ -123,10 +123,7 @@ void Pacman::eatBall(int __y, int __x)
         return;
     }
 
-    /* Pacman eat a ball and fill the previous block with blank */
-    QPixmap blankpix;
-    game->map[_y][_x] = new GameEntity(GameEntity::Blank, blankpix);
-    game->map[__y][__x] = this;
+    game->map[__y][__x] = new GameEntity(GameEntity::Blank, QPixmap());
     delete obj;
 }
 

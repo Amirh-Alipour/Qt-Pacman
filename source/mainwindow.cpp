@@ -18,6 +18,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     ui->graphicsView->setGeometry(x, y, w, h);
     game = new Game(x, y, mapWidth, mapHeight, ":/game_objects/map_objects/map.txt");
+    game->setParent(this);
     ui->graphicsView->setScene(game);
     initLabels();
     game->start();

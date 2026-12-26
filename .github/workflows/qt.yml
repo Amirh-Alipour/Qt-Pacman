@@ -1,0 +1,15 @@
+name: Qt build and checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/check_assets.py
+      - run: sudo apt-get update && sudo apt-get install -y qtbase5-dev qt5-qmake
+      - run: mkdir build && cd build && qmake ../Pac-Man-Game.pro && make -j2
+      - run: mkdir checks && cd checks && qmake ../tests/check.pro && make -j2 && ./check_game

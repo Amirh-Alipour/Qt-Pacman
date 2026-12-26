@@ -5,7 +5,7 @@ int main(int argc, char* argv[])
 {
     QApplication a(argc, argv);
     MainWindow w;
-    w.setStyleSheet("QMainWindow {background: 'blackr';}");
+    w.setStyleSheet("QMainWindow {background: black;}");
     w.show();
     return a.exec();
 }

@@ -33,12 +33,25 @@ Game::Game(int x, int y, int map_w, int map_h, QString mapSrc)
     QPixmap gatepix(":/game_objects/map_objects/gate.png");
     QPixmap blankpix;
     QFile mapfile(mapSrc);
-    mapfile.open(QIODevice::ReadOnly|QIODevice::Text);
-
-    pacman = new Pacman();
+    if (!mapfile.open(QIODevice::ReadOnly | QIODevice::Text))
+        qFatal("Cannot open level resource");
+    QVector<QByteArray> rows;
+    QByteArray cells;
+    for (int i = 0; i < map_h; ++i) {
+        const auto row = mapfile.readLine().trimmed();
+        if (row.size() != map_w)
+            qFatal("Incorrect level width at row %d", i);
+        for (char tile : row)
+            if (!QByteArray("01234pg").contains(tile))
+                qFatal("Unknown level tile at row %d", i);
+        rows.append(row);
+        cells.append(row);
+    }
+    if (cells.count('p') != 1 || cells.count('g') != Ghost::GhostNum || cells.count('2') != 1)
+        qFatal("Incorrect spawn or gate count");
 
     for (int i = 0; i < map_h; i++) {
-        QByteArray line = mapfile.readLine();
+        const QByteArray& line = rows.at(i);
         for (int j = 0; j < map_w; j++) {
             int tmp_x = x + (j * W);
             int tmp_y = y + (i * W);
@@ -80,7 +93,9 @@ Game::Game(int x, int y, int map_w, int map_h, QString mapSrc)
                 pacman->setZValue(4);
                 pacman->setPos(tmp_x, tmp_y);
                 addItem(pacman);
-                map[i][j] = pacman;
+                pacman->_x = j;
+                pacman->_y = i;
+                map[i][j] = new GameEntity(GameEntity::Blank, blankpix);
                 break;
             case 'g':
                 map[i][j] = new GameEntity(GameEntity::Blank, blankpix);
@@ -189,9 +204,4 @@ Game::~Game()
         delete[] map[i];
     }
     delete[] map;
-    delete pacmanTimer;
-    delete powerpelletFlashTimer;
-    for (int i = 0; i < Ghost::GhostNum; i++) {
-        delete ghostTimer[i];
-    }
 }

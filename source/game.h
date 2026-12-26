@@ -62,7 +62,7 @@ private:
     QTimer* ghostTimer[Ghost::GhostNum];
     QTimer* pacmanTimer;
     QTimer* powerpelletFlashTimer;
-    bool flashTick;
+    bool flashTick = true;
 };
 
 #endif // GAME_H

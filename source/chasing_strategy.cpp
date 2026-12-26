@@ -43,7 +43,7 @@ QPair<int, int> strategy4(Ghost* ghost) {
     Pacman* pacman = ghost->game->pacman;
     int dist_x = pacman->get_x() - ghost->get_x();
     int dist_y = pacman->get_y() - ghost->get_y();
-    if ((dist_x ^ 2) + (dist_y ^ 2) < 100) {
+    if (dist_x * dist_x + dist_y * dist_y < 100) {
         dist_x = 2 - ghost->get_x();
         dist_y = 2 - ghost->get_y();
     }

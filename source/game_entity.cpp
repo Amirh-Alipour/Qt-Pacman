@@ -3,6 +3,8 @@
 GameEntity::GameEntity(EntityType t, QPixmap pixmap) : QGraphicsPixmapItem(pixmap)
 {
     type = t;
+    score = _x = _y = 0;
+    dir = nextDir = Stop;
 }
 
 GameEntity::EntityType GameEntity::getType()
