@@ -1,0 +1,49 @@
+# Qt Pacman
+
+[![Qt build and checks](https://github.com/Amirh-Alipour/Qt-Pacman/actions/workflows/qt.yml/badge.svg)](https://github.com/Amirh-Alipour/Qt-Pacman/actions/workflows/qt.yml)
+
+A C++11 desktop game built with Qt Widgets. The interesting part of the implementation is how grid decisions and pixel movement interact. A turn can be queued between tiles, while each opponent chooses a target independently.
+
+## Build and play
+
+Open [Pac-Man-Game.pro](Pac-Man-Game.pro) in Qt Creator with a Qt 5.15 desktop kit, or run the following from the repository root on Ubuntu 24.04.
+
+~~~sh
+sudo apt-get install build-essential qtbase5-dev qt5-qmake
+mkdir -p build
+cd build
+qmake ../Pac-Man-Game.pro
+make -j2
+./Pac-Man-Game
+~~~
+
+Use **W A S D** or **arrow keys** to steer. Clear 269 dots and 8 power pellets to win. A dot adds 10 points, a power pellet adds 50, and catching an opponent in panic mode adds 200. Contact with a normal opponent ends the round. Relaunch the application to play again.
+
+## How the code fits together
+
+| Component | Responsibility |
+|---|---|
+| [MainWindow](source/mainwindow.cpp) | Keyboard input, score and end states |
+| [Game](source/game.cpp) | Loads the 29 × 20 grid, schedules movement and tracks remaining items |
+| [Player](source/pacman.cpp) | Queues turns, checks walls and consumes tiles |
+| [Ghost](source/ghost.cpp) | Switches between chase, panic and return behavior |
+| [Target selection](source/chasing_strategy.cpp) | Four strategies, including direct pursuit and a distance-dependent retreat |
+
+The scene owns moving characters. The grid holds stationary tiles, so crossing a previously cleared cell does not leave extra pointers to the player. Qt embeds the [map and images](resources.qrc) in the executable.
+
+## Checks
+
+From the repository root, run the map check with Python 3 and the C++ checks with Qt.
+
+~~~sh
+python3 tests/check_assets.py
+mkdir -p checks
+cd checks
+qmake ../tests/check.pro
+make -j2
+QT_QPA_PLATFORM=offscreen ./check_game
+~~~
+
+The Python check compares the resource manifest with the files on disk and searches the maze for unreachable collectibles. The offscreen check exercises scene construction, initial coordinates, scoring, target selection and shutdown. Timing and visual behavior still need interactive playtesting.
+
+This is an unofficial educational project. The repository does not document redistribution rights for the original artwork.
