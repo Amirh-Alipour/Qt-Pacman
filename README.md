@@ -2,7 +2,7 @@
 
 [![Qt build and checks](https://github.com/Amirh-Alipour/Qt-Pacman/actions/workflows/qt.yml/badge.svg)](https://github.com/Amirh-Alipour/Qt-Pacman/actions/workflows/qt.yml)
 
-A C++11 desktop game built with Qt Widgets. The interesting part of the implementation is how grid decisions and pixel movement interact. A turn can be queued between tiles, while each opponent chooses a target independently.
+A maze game in C++11 and Qt Widgets. Try pressing **Up** a little before you reach a turn. You can let go of the key and still make the corner.
 
 ## Build and play
 
@@ -19,7 +19,15 @@ make -j2
 
 Use **W A S D** or **arrow keys** to steer. Clear 269 dots and 8 power pellets to win. A dot adds 10 points, a power pellet adds 50, and catching an opponent in panic mode adds 200. Contact with a normal opponent ends the round. Relaunch the application to play again.
 
-## How the code fits together
+## Getting a turn to feel right
+
+I wanted the player to be able to press a key a little early. If I applied every keypress immediately, a turn halfway between two tiles could take the player into a wall. Ignoring the key until the next junction would make the controls feel unresponsive.
+
+In [`Pacman::move()`](source/pacman.cpp), I keep two directions. `dir` says where the player is moving and `nextDir` holds the requested turn. While moving right, for example, the player keeps going until the sprite lines up with a column and the tile above is open. That's when the queued **Up** takes effect.
+
+The ghosts use the same maze but choose different targets. One example is [`strategy4`](source/chasing_strategy.cpp). It chases the player until the distance drops below ten tiles, then heads toward tile `(2, 2)`. You can see the change just when you'd expect it to close in.
+
+## Code map
 
 | Component | Responsibility |
 |---|---|
@@ -44,6 +52,8 @@ make -j2
 QT_QPA_PLATFORM=offscreen ./check_game
 ~~~
 
-The Python check compares the resource manifest with the files on disk and searches the maze for unreachable collectibles. The offscreen check exercises scene construction, initial coordinates, scoring, target selection and shutdown. Timing and visual behavior still need interactive playtesting.
+The Python check compares the resource manifest with the files on disk and searches the maze for unreachable collectibles. The offscreen check covers scene construction, starting positions, scoring, target selection and shutdown.
+
+For a manual check, approach the same corner twice. Press **Up** just before it the first time, then wait until you've passed it the second time. The first turn should work. The second should wait for the next opening. The automated checks don't cover that timing.
 
 This is an unofficial educational project. The repository does not document redistribution rights for the original artwork.
