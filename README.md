@@ -27,6 +27,12 @@ In [`Pacman::move()`](source/pacman.cpp), I keep two directions. `dir` says wher
 
 The ghosts use the same maze but choose different targets. One example is [`strategy4`](source/chasing_strategy.cpp). It chases the player until the distance drops below ten tiles, then heads toward tile `(2, 2)`. You can see the change just when you'd expect it to close in.
 
+### What happens exactly ten tiles away?
+
+Consider an opponent six tiles across and eight tiles down from the player. The distance is ten, so the opponent should keep chasing. The [earlier calculation](https://github.com/Amirh-Alipour/Qt-Pacman/commit/502e494944289af74ad4245e60370241ca33b2c3) used `^`, which means bitwise XOR in C++. That gave `(6 ^ 2) + (8 ^ 2) = 14` and sent the opponent away too early.
+
+The current [distance check](source/chasing_strategy.cpp#L43-L51) compares the squared distance with 100. Here the sum is 36 + 64, so the strict less-than condition is false. The [offscreen test](tests/check.cpp) covers a near and a distant position. This exact boundary is a worked example.
+
 ## Code map
 
 | Component | Responsibility |
