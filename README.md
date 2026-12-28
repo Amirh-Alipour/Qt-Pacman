@@ -2,7 +2,11 @@
 
 [![Qt build and checks](https://github.com/Amirh-Alipour/Qt-Pacman/actions/workflows/qt.yml/badge.svg)](https://github.com/Amirh-Alipour/Qt-Pacman/actions/workflows/qt.yml)
 
-A maze game in C++11 and Qt Widgets. Try pressing **Up** a little before you reach a turn. You can let go of the key and still make the corner.
+A C++11 and Qt Widgets maze game with timer-driven movement and four chase strategies. The main design problem is timing. Keyboard events arrive between tiles, but a turn has to wait until the sprite lines up with an open path.
+
+To see the difference, press **Up** just before a corner and release it. The player remembers the request and turns at the next opening.
+
+[Movement logic](source/pacman.cpp#L152) · [Target selection](source/chasing_strategy.cpp) · [Automated checks](#checks) · [Project history](CHANGELOG.md)
 
 ## Build and play
 
