@@ -64,4 +64,4 @@ QT_QPA_PLATFORM=offscreen ./check_game
 
 The Python check compares the resource manifest with the files on disk and searches the maze for unreachable collectibles. The offscreen check covers scene construction, starting positions, scoring, target selection and shutdown.
 
-For a manual check, approach the same corner twice. Press **Up** just before it the first time, then wait until you've passed it the second time. The first turn should work. The second should wait for the next opening. The automated checks don't cover that timing.
+For a manual check, approach the same corner twice. Press **Up** just before it the first time, then wait until you've passed it the second time. The first turn should work. The second should wait for the next opening. The [offscreen test](tests/check.cpp) queues Up one pixel before or after column 20 on row 18. It checks every step until the turn at column 20 or 22. The manual check still covers keyboard event delivery and timer behavior.
